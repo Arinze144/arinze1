@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen bg-gray-100">
+
+  <h1 class="text-2xl font-bold mb-6">Click the button!</h1>
+  
+  <div id="count" class="text-5xl font-bold text-blue-600 mb-6">0</div>
+
+  <div class="space-x-3">
+    <button onclick="increase()" class="bg-blue-600 text-white px-4 py-2 rounded shadow hover:bg-blue-700">+</button>
+    <button onclick="decrease()" class="bg-blue-600 text-white px-4 py-2 rounded shadow hover:bg-blue-700">-</button>
+    <button onclick="reset()" class="bg-blue-600 text-white px-4 py-2 rounded shadow hover:bg-blue-700">Reset</button>
+    <button onclick="autoIncrease()" class="bg-blue-600 text-white px-4 py-2 rounded shadow hover:bg-blue-700">Auto+</button>
+  </div>
+
+  <script>
+    let count = 0;cd
+    let intervalId = null;
+
+    const countDisplay = document.getElementById("count");
+
+    function updateDisplay() {
+      countDisplay.textContent = count;
+    }
+
+    function increase() {
+      count++;
+      updateDisplay();
+    }
+
+    function decrease() {
+      count--;
+      updateDisplay();
+    }
+
+    function reset() {
+      count = 0;
+      updateDisplay();
+      clearInterval(intervalId); // stop auto increment when reset
+      intervalId = null;
+    }
+
+    function autoIncrease() {
+      if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
+      } else {
+        intervalId = setInterval(() => {
+          count++;
+          updateDisplay();
+        }, 1000); // increases every 1 second
+      }
+    }
+
+    updateDisplay();
+  </script>
+</body>
+</html>
